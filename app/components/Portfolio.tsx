@@ -12,6 +12,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Award,
+  Briefcase,
   Check,
   Code2,
   Copy,
@@ -33,12 +34,15 @@ import Lenis from "lenis";
 import {
   certifications,
   education,
+  experience,
+  journeyMilestones,
   profile,
   projects,
   skillGroups,
   socials,
   softSkills,
 } from "../lib/data";
+import FlightJourney from "./FlightJourney";
 import PixelPortrait from "./PixelPortrait";
 import ProjectMockup from "./ProjectMockup";
 
@@ -51,7 +55,7 @@ const navLinks = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Education", href: "#education" },
+  { label: "Journey", href: "#journey" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -529,9 +533,58 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* FLIGHT JOURNEY */}
+        <FlightJourney milestones={journeyMilestones} sectionIndex="04" />
+
+        {/* EXPERIENCE */}
+        <section className="experienceSection sectionPad" id="experience">
+          <SectionLabel index="05">Experience</SectionLabel>
+
+          <div className="experienceGrid">
+            <motion.div className="educationIntro" {...revealProps}>
+              <h2>
+                Real-world<br />
+                <em>experience.</em>
+              </h2>
+              <p>
+                Hands-on full-stack software development internship building production web
+                features.
+              </p>
+            </motion.div>
+
+            <div className="experienceList">
+              {experience.map((item) => (
+                <motion.article
+                  key={item.company}
+                  className="experienceCard"
+                  {...revealProps}
+                >
+                  <div className="expTop">
+                    <div className="expIconWrap">
+                      <Briefcase size={18} />
+                    </div>
+                    <span className="expPeriod">{item.exactDates}</span>
+                    <span className="statusBadge status-lime">{item.status}</span>
+                  </div>
+
+                  <h3>{item.role}</h3>
+                  <p className="expCompany">{item.company}</p>
+                  <p className="expDesc">{item.description}</p>
+
+                  <div className="expStack">
+                    {item.stack.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* EDUCATION */}
         <section className="education sectionPad" id="education">
-          <SectionLabel index="04">Education</SectionLabel>
+          <SectionLabel index="06">Education</SectionLabel>
 
           <div className="educationGrid">
             <motion.div className="educationIntro" {...revealProps}>
@@ -575,7 +628,7 @@ export default function Portfolio() {
 
         {/* CERTIFICATIONS */}
         <section className="certifications sectionPad" id="certifications">
-          <SectionLabel index="05">Certifications</SectionLabel>
+          <SectionLabel index="07">Certifications</SectionLabel>
 
           <motion.div className="sectionHeaderRow" {...revealProps}>
             <h2>
@@ -618,7 +671,7 @@ export default function Portfolio() {
 
         {/* CONTACT */}
         <section className="contact sectionPad" id="contact">
-          <SectionLabel index="06">Get in touch</SectionLabel>
+          <SectionLabel index="08">Get in touch</SectionLabel>
 
           <motion.div className="contactGrid" {...revealProps}>
             <div className="contactHeading">

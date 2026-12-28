@@ -193,3 +193,139 @@ export const certifications: CertificationItem[] = [
     tag: "Problem Solving",
   },
 ];
+
+export interface JourneyMilestone {
+  number: string;
+  category: string;
+  period: string;
+  title: string;
+  organization: string;
+  summary: string;
+  metric: string;
+  altitude: string;
+  accent: "lime" | "terracotta";
+  isRunway?: boolean;
+}
+
+export interface ExperienceItem {
+  period: string;
+  exactDates: string;
+  role: string;
+  company: string;
+  status: string;
+  description: string;
+  stack: string[];
+}
+
+export const experience: ExperienceItem[] = [
+  {
+    period: "Jul 2026 – Oct 2026",
+    exactDates: "7 July 2026 – 31 October 2026",
+    role: "Full Stack Developer Intern",
+    company: "Infograins Software Solutions Pvt. Ltd.",
+    status: "Completed",
+    description:
+      "Worked across product flows and full-stack implementation using React, Vite, Redux Toolkit, Node.js, Express, MongoDB, JWT, Bcrypt, Cloudinary, Nodemailer, and Socket.IO.",
+    stack: [
+      "React",
+      "Vite",
+      "Redux Toolkit",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Bcrypt",
+      "Cloudinary",
+      "Nodemailer",
+      "Socket.IO",
+    ],
+  },
+];
+
+export const journeyMilestones: JourneyMilestone[] = [
+  {
+    number: "01",
+    category: "Foundation",
+    period: "2021",
+    title: "Secondary (10th)",
+    organization: "Maharishi Vidya Mandir, Mandla, MP",
+    summary:
+      "Built strong fundamentals in mathematics, science, and structured problem solving.",
+    metric: "87%",
+    altitude: "FL 050 · 5,000 FT",
+    accent: "lime",
+  },
+  {
+    number: "02",
+    category: "Academic",
+    period: "2023",
+    title: "Senior Secondary (12th)",
+    organization: "Maharishi Vidya Mandir, Mandla, MP",
+    summary:
+      "Completed higher secondary education and committed to pursuing Computer Science.",
+    metric: "70%",
+    altitude: "FL 100 · 10,000 FT",
+    accent: "terracotta",
+  },
+  {
+    number: "03",
+    category: "Degree",
+    period: "2023 – 2027",
+    title: "B.Tech in Computer Science",
+    organization: "IPS Academy, Indore",
+    summary:
+      "Studying core CS concepts, data structures, databases, and full-stack software development.",
+    metric: "CGPA 8.3",
+    altitude: "FL 160 · 16,000 FT",
+    accent: "lime",
+  },
+  {
+    number: "04",
+    category: "Certifications",
+    period: "Core & DSA",
+    title: "C, Java & DSA Mastery",
+    organization: "NPTEL · Udemy",
+    summary:
+      "Earned certifications in Programming in C, Programming in Java, and DSA using C/C++.",
+    metric: "3 Certs",
+    altitude: "FL 220 · 22,000 FT",
+    accent: "terracotta",
+  },
+  {
+    number: "05",
+    category: "Full-Stack Build",
+    period: "MERN Stack",
+    title: "Online Examination System",
+    organization: "EdTech Web Platform",
+    summary:
+      "Implemented authentication, exam management, result processing, and responsive portals.",
+    metric: "Completed",
+    altitude: "FL 270 · 27,000 FT",
+    accent: "lime",
+  },
+  {
+    number: "06",
+    category: "Internship",
+    period: "Jul 2026 – Oct 2026",
+    title: "Full Stack Developer Intern",
+    organization: "Infograins Software Solutions Pvt. Ltd.",
+    summary:
+      "Completed full-stack internship working across product flows with React, Vite, Redux Toolkit, Node.js, Express, MongoDB, JWT, Cloudinary, Nodemailer, and Socket.IO.",
+    metric: "Completed",
+    altitude: "FL 330 · 33,000 FT",
+    accent: "terracotta",
+  },
+  {
+    number: "07",
+    category: "Flagship Launch",
+    period: "MERN Stack · Live",
+    title: "DINEZA - Smart QR Ordering System",
+    organization: "Restaurant Ordering Platform",
+    summary:
+      "Delivered digital QR menu browsing, cart management, ordering flow, and restaurant management.",
+    metric: "Live & Ready",
+    altitude: "TAKEOFF · CRUISE",
+    accent: "lime",
+    isRunway: true,
+  },
+];

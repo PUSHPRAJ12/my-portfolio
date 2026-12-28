@@ -28,6 +28,10 @@ Motivated Computer Science student with knowledge of MERN Stack, React.js, C, C+
 - DINEZA - Smart QR Ordering System (MERN Stack, Completed): Smart QR-based restaurant ordering system with responsive digital menu access, menu browsing, cart management, order placement, and restaurant order management. Live preview: https://dineza-smart-qr-ordering-system.vercel.app
 - Online Examination System (MERN Stack): Web-based online examination platform with user authentication, exam management, result processing, and responsive interfaces for students and administrators.
 
+## Experience
+
+- Full Stack Developer Intern at Infograins Software Solutions Pvt. Ltd. (7 July 2026 – 31 October 2026, Completed): Worked across product flows and full-stack implementation using React, Vite, Redux Toolkit, Node.js, Express, MongoDB, JWT, Bcrypt, Cloudinary, Nodemailer, and Socket.IO.
+
 ## Education
 
 - IPS Academy, Indore — B.Tech in Computer Science (2023–2027), CGPA: 8.3
