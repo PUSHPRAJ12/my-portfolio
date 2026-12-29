@@ -180,6 +180,7 @@ export default function FlightJourney({
   const trackRef = useRef<HTMLElement | null>(null);
   const pathRef = useRef<SVGPathElement | null>(null);
   const activePathRef = useRef<SVGPathElement | null>(null);
+  const glowPathRef = useRef<SVGPathElement | null>(null);
   const worldGroupRef = useRef<SVGGElement | null>(null);
   const planeGroupRef = useRef<SVGGElement | null>(null);
   const progressBarRef = useRef<HTMLSpanElement | null>(null);
@@ -205,6 +206,7 @@ export default function FlightJourney({
       rafRef.current = null;
       const path = pathRef.current;
       const activePath = activePathRef.current;
+      const glowPath = glowPathRef.current;
       const worldGroup = worldGroupRef.current;
       const planeGroup = planeGroupRef.current;
       if (!path || !worldGroup || !planeGroup) return;
@@ -241,6 +243,10 @@ export default function FlightJourney({
       if (activePath) {
         activePath.style.strokeDasharray = `${totalLen}`;
         activePath.style.strokeDashoffset = `${totalLen - len}`;
+      }
+      if (glowPath) {
+        glowPath.style.strokeDasharray = `${totalLen}`;
+        glowPath.style.strokeDashoffset = `${totalLen - len}`;
       }
 
       if (progressBarRef.current) {
@@ -330,7 +336,6 @@ export default function FlightJourney({
       className="flightJourney"
       id="journey"
       ref={trackRef}
-      style={{ height: `${milestones.length * 88}vh` }}
     >
       <div className="flightSticky">
         <div className="flightBackdropGrid" aria-hidden="true" />
@@ -423,7 +428,7 @@ export default function FlightJourney({
             <svg
               className="flightSvg"
               viewBox={`0 0 ${WORLD_WIDTH} ${VIEWPORT_HEIGHT}`}
-              preserveAspectRatio="xMidYMid slice"
+              preserveAspectRatio="xMidYMid meet"
             >
               <defs>
                 <linearGradient id="activeRouteGrad" x1="0" y1="0" x2="0" y2="1">
@@ -465,14 +470,6 @@ export default function FlightJourney({
                   <stop offset="35%" stopColor="#c9ff3f" stopOpacity="0.55" />
                   <stop offset="100%" stopColor="#c9ff3f" stopOpacity="0" />
                 </radialGradient>
-
-                <filter id="routeGlow" x="-30%" y="-5%" width="160%" height="110%">
-                  <feGaussianBlur stdDeviation="5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
               </defs>
 
               <g ref={worldGroupRef}>
@@ -545,15 +542,25 @@ export default function FlightJourney({
                   strokeLinecap="round"
                 />
 
+                {/* Soft GPU-friendly outer route halo (avoids heavy SVG feGaussianBlur on iOS/Android) */}
+                <path
+                  ref={glowPathRef}
+                  d={FLIGHT_PATH_D}
+                  fill="none"
+                  stroke="#c9ff3f"
+                  strokeOpacity="0.22"
+                  strokeWidth="16"
+                  strokeLinecap="round"
+                />
+
                 {/* Illuminated active route trail drawn behind aircraft */}
                 <path
                   ref={activePathRef}
                   d={FLIGHT_PATH_D}
                   fill="none"
                   stroke="url(#activeRouteGrad)"
-                  strokeWidth="4.5"
+                  strokeWidth="4.8"
                   strokeLinecap="round"
-                  filter="url(#routeGlow)"
                 />
 
                 {/* Milestone checkpoint markers & giant numbers */}

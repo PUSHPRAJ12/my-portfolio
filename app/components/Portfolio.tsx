@@ -173,7 +173,10 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    // Only run Lenis smooth wheel hijacking on non-touch desktop pointers.
+    // On mobile touch devices, native momentum scroll keeps Framer Motion useScroll smooth & instant.
+    const isFinePointer = window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+    if (prefersReducedMotion || !isFinePointer) return;
 
     const lenis = new Lenis({ smoothWheel: true, lerp: 0.085 });
     let frameId = 0;
@@ -195,10 +198,10 @@ export default function Portfolio() {
   const revealProps = prefersReducedMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 28 },
+        initial: { opacity: 0, y: 24 },
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.16 },
-        transition: { duration: 0.65, ease: revealEase },
+        viewport: { once: true, amount: 0.06 },
+        transition: { duration: 0.55, ease: revealEase },
       };
 
   return (
@@ -336,7 +339,7 @@ export default function Portfolio() {
 
               <p className="portraitHint">
                 <Sparkles size={12} />
-                Hover to warp · Scroll to shatter
+                Scroll to pixelate &amp; shatter
               </p>
             </motion.div>
           </div>
@@ -478,10 +481,10 @@ export default function Portfolio() {
               <motion.article
                 key={project.number}
                 className={`projectCard project-${project.accent}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 34 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.14 }}
-                transition={{ duration: 0.65, delay: idx * 0.08, ease: revealEase }}
+                viewport={{ once: true, amount: 0.06 }}
+                transition={{ duration: 0.55, delay: idx * 0.06, ease: revealEase }}
               >
                 <div className="projectVisual">
                   <span className="projectCornerIndex">{project.number}</span>

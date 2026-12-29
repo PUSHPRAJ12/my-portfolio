@@ -19,7 +19,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -1598,15 +1598,17 @@ button {
 /* FLIGHT JOURNEY */
 .flightJourney {
   position: relative;
+  height: 540vh;
   background: var(--ink);
   border-top: 1px solid var(--line);
 }
 
 .flightSticky {
   position: sticky;
+  position: -webkit-sticky;
   top: 0;
   height: 100svh;
-  min-height: 620px;
+  min-height: 600px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -2441,26 +2443,38 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .flightJourney {
+    height: 410vh;
+  }
+
+  .flightSticky {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
   .flightContainer {
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-    gap: 18px;
-    padding-top: 82px;
-    padding-bottom: 24px;
-    align-items: start;
+    grid-template-rows: auto minmax(260px, 1fr);
+    gap: 14px;
+    padding: 76px 5vw 18px;
+    align-items: stretch;
   }
 
   .flightLeft {
     max-width: 100%;
 
     .sectionLabel {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
   }
 
   .journeyHeading {
-    font-size: clamp(2rem, 8vw, 3.2rem);
-    margin-bottom: 14px;
+    font-size: clamp(1.9rem, 7.6vw, 3rem);
+    margin-bottom: 10px;
+  }
+
+  .flightHudRow {
+    margin-bottom: 10px;
   }
 
   .milestoneCardWrap {
@@ -2468,24 +2482,41 @@ button {
   }
 
   .milestoneCard {
-    padding: 20px 22px;
+    padding: 16px 18px;
 
     h3 {
-      font-size: 1.4rem;
-      margin: 12px 0 6px;
+      font-size: 1.25rem;
+      margin: 10px 0 4px;
     }
   }
 
+  .milestoneOrg {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
   .milestoneSummary {
-    margin-bottom: 14px;
+    font-size: 12.5px;
+    line-height: 1.48;
+    margin-bottom: 12px;
+  }
+
+  .milestoneFoot {
+    padding-top: 10px;
   }
 
   .flightStepper {
-    margin-top: 14px;
+    margin-top: 12px;
+  }
+
+  .stepDot {
+    width: 30px;
+    height: 30px;
   }
 
   .flightRight {
-    min-height: 220px;
+    min-height: 250px;
+    height: 100%;
     border-radius: 20px;
   }
 

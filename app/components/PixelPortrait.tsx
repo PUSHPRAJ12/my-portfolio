@@ -359,13 +359,25 @@ export default function PixelPortrait({ src, alt, targetRef }: PixelPortraitProp
   useEffect(() => {
     if (prefersReducedMotion) return;
 
+    // Lower internal canvas buffer slightly on mobile screens for buttery 60fps pixelation
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (canvasRef.current) {
+      const targetSize = isMobile ? 280 : 420;
+      canvasRef.current.width = targetSize;
+      canvasRef.current.height = targetSize;
+    }
+
     const img = new window.Image();
     img.crossOrigin = "anonymous";
-    img.src = src;
     img.onload = () => {
       imageRef.current = img;
       scheduleRender();
     };
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) {
+      imageRef.current = img;
+      scheduleRender();
+    }
 
     offscreenRef.current = document.createElement("canvas");
 
@@ -398,7 +410,7 @@ export default function PixelPortrait({ src, alt, targetRef }: PixelPortraitProp
   });
 
   const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !stageRef.current) return;
+    if (prefersReducedMotion || !stageRef.current || event.pointerType !== "mouse") return;
     const rect = stageRef.current.getBoundingClientRect();
     const nx = (event.clientX - rect.left) / rect.width;
     const ny = (event.clientY - rect.top) / rect.height;
